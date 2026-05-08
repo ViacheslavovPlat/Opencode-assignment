@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model UiSetting {
+  id             Int     @id @default(autoincrement())
+  disableButton1 Boolean @default(false)
+  disableButton2 Boolean @default(false)
+  disableButton3 Boolean @default(false)
+  disableField1  Boolean @default(false)
+  disableField2  Boolean @default(false)
+  hideTable      Boolean @default(false)
+}
+
+model ErrorLog {
+  id        Int      @id @default(autoincrement())
+  page      String
+  fieldName String
+  value     String
+  message   String
+  createdAt DateTime @default(now())
+}
